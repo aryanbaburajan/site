@@ -3,8 +3,376 @@
 
 html {
   color-scheme: light;
+  scroll-behavior: smooth;
+  container-type: inline-size;
 }
 
 body {
   @apply bg-white text-black antialiased;
+}
+
+.site-banner {
+  position: relative;
+  left: 50%;
+  width: 100cqw;
+  min-height: 14rem;
+  margin-left: -50cqw;
+  display: flex;
+  align-items: flex-end;
+  background: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 35%)), url('/banner.png') center / cover;
+}
+
+.prose .site-banner h1 {
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  color: white;
+}
+
+.project-banner {
+  position: relative;
+  display: flex;
+  min-height: 10rem;
+  width: min(100%, 34rem);
+  margin: 0.9rem 0 0.65rem;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.25rem;
+  border: 1px dashed #a3a3a3;
+  border-radius: 0.45rem;
+  color: #525252;
+  background-color: #f5f5f5;
+  background-image: linear-gradient(135deg, transparent 49.8%, #e5e5e5 50%, transparent 50.2%), linear-gradient(45deg, transparent 49.8%, #e5e5e5 50%, transparent 50.2%);
+  background-size: 100% 100%;
+  text-align: center;
+}
+
+.project-banner span {
+  padding: 0.25rem 0.6rem;
+  background: rgb(255 255 255 / 82%);
+  font-weight: 600;
+}
+
+.project-banner small {
+  padding: 0.1rem 0.4rem;
+  background: rgb(255 255 255 / 82%);
+  font-size: 0.7rem;
+}
+
+.prose .section-nav {
+  position: relative;
+  display: flex;
+  width: 100%;
+  gap: 0;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+  padding: 0;
+  border: 1px solid #000;
+  border-radius: 0;
+  isolation: isolate;
+}
+
+.prose nav.section-nav { border: 1px solid #000; }
+
+.section-heading {
+  margin-block: 1rem;
+}
+
+.link-button,
+.section-nav button {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  border: 1px solid #000;
+  border-radius: 0;
+  background: transparent;
+  color: #000;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.link-button > span[aria-hidden="true"] { margin-left: 0.65rem; }
+
+.prose .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  .prose .project-links {
+    margin-left: 0.75rem;
+  }
+}
+
+.prose .section-nav-indicator {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 25%;
+  border-radius: 0;
+  background: #000;
+  transform: translateX(calc(var(--active-section, 0) * 100%));
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.prose .section-nav button {
+  position: relative;
+  z-index: 1;
+  border-color: transparent;
+  border-radius: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  background: transparent;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.prose .section-nav button[aria-current="page"] {
+  color: #fff;
+}
+
+.prose .section-nav button[aria-current="page"]:hover {
+  background: transparent;
+  color: #fff;
+}
+
+
+.paged-section[hidden] {
+  display: none;
+}
+
+.prose .project-artwork {
+  display: block;
+  width: min(100%, 34rem);
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  clear: both;
+  margin: 0.9rem 0 0.65rem;
+}
+
+.prose .project-artwork-frame { display: block; }
+
+.prose .project-artwork-crop-center {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.prose .project-image-button .project-artwork-crop-center img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.prose .project-artwork-crop-center img {
+  object-position: center;
+}
+
+.prose .project-gallery {
+  display: block;
+  width: min(100%, 34rem);
+  clear: both;
+}
+
+.prose .project-video {
+  position: relative;
+  display: block;
+  width: min(100%, 34rem);
+  aspect-ratio: 16 / 9;
+  margin: 0.65rem 0;
+  clear: both;
+}
+
+.project-video iframe, .project-video-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.project-video-cover { cursor: pointer; background: #000; }
+.prose .project-video-cover img { width: 100%; height: 100%; object-fit: cover; margin: 0; }
+.project-video-cover span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.5rem 1.1rem;
+  border-radius: 0.5rem;
+  background: #f00;
+  color: #fff;
+}
+
+.prose .project-image-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0.9rem 0 0.65rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.prose .project-image-button .project-artwork {
+  margin: 0;
+}
+
+.prose .project-image-button:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
+.prose .project-image-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 0.5rem;
+  display: flex;
+  gap: 0.35rem;
+  transform: translateX(-50%);
+}
+
+.prose .project-image-dots span {
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: #000;
+}
+
+.image-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: white;
+}
+
+.image-viewer::backdrop { background: rgb(0 0 0 / 88%); }
+.image-viewer[open] { display: grid; place-items: center; }
+.image-viewer-carousel[open] {
+  grid-template-columns: 4.5rem minmax(0, 1fr) 4.5rem;
+}
+.viewer-photo {
+  max-width: 100%;
+  max-height: 94dvh;
+  width: auto;
+  height: auto;
+  user-select: none;
+}
+.image-viewer-carousel .viewer-photo {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 100%;
+}
+.image-viewer button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 70%);
+  color: white;
+  cursor: pointer;
+}
+.viewer-prev { grid-column: 1; grid-row: 1; }
+.viewer-next { grid-column: 3; grid-row: 1; }
+
+.prose a:not(.link-button) {
+  color: inherit;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.18em;
+}
+
+.link-button:hover {
+  background: #f5f5f5;
+  border-color: #000;
+  color: #000;
+}
+
+.prose .section-nav button:hover {
+  background: #e5e5e5;
+  color: #000;
+}
+
+.section-nav button[aria-current="page"],
+.section-nav button[aria-current="page"]:hover {
+  background: transparent;
+  color: #fff;
+}
+
+.link-button:focus-visible,
+.section-nav button:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .section-nav-indicator {
+    transition: none;
+  }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .image-viewer[open] {
+    animation: viewer-enter 220ms ease-out both;
+  }
+
+  .image-viewer[open]::backdrop {
+    animation: viewer-fade 220ms ease-out both;
+  }
+
+  .image-viewer[open][data-closing] {
+    animation: viewer-exit 160ms ease-in both;
+  }
+
+  .image-viewer[open][data-closing]::backdrop {
+    animation: viewer-fade-out 160ms ease-in both;
+  }
+
+  .viewer-photo {
+    animation: viewer-fade 200ms ease-out both;
+  }
+
+  .image-viewer button {
+    transition: background-color 140ms, color 140ms, opacity 140ms;
+  }
+}
+
+@keyframes viewer-enter {
+  from { opacity: 0; }
+}
+
+@keyframes viewer-exit {
+  to { opacity: 0; }
+}
+
+@keyframes viewer-fade {
+  from { opacity: 0; }
+}
+
+@keyframes viewer-fade-out {
+  to { opacity: 0; }
 }
