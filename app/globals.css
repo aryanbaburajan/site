@@ -19,7 +19,7 @@ body {
   margin-left: -50cqw;
   display: flex;
   align-items: flex-end;
-  background: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 35%)), url('/banner.png') center / cover;
+  background: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 35%)), url('/banner.png') center / cover #000;
 }
 
 .prose .site-banner h1 {
