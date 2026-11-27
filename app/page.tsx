@@ -238,14 +238,14 @@ export default function Home() {
         <li>
           <div className="flex flex-col sm:block">
             <span className="project-links order-2 block text-sm mt-1 opacity-80 sm:order-none sm:float-right sm:text-base sm:mt-0 sm:mb-0 sm:opacity-100">
-              <a className="link-button" href="https://www.youtube.com/watch?v=TGBrZrPsNwQ" target="_blank" rel="noopener noreferrer">youtube</a><a className="link-button" href="https://github.com/aryanbaburajan/ducktape" target="_blank" rel="noopener noreferrer">github</a>
+              <a className="link-button" href="https://www.youtube.com/watch?v=OPWtP6mBRm0" target="_blank" rel="noopener noreferrer">youtube</a><a className="link-button" href="https://github.com/aryanbaburajan/ducktape" target="_blank" rel="noopener noreferrer">github</a>
             </span>
             <span className="order-1 block">              <b>Ducktape Game Engine</b>: 3D game engine written in C++ using
               OpenGL, EnTT, and Dear ImGui. Features rendering system, scene
               serialization, editor tooling, and native C++ DLL scripting.
               Built a community and hosted multiple hackathons around it.
             
-              <ProjectBanner name="Ducktape Game Engine" href="https://www.youtube.com/watch?v=TGBrZrPsNwQ" /></span>
+              <ProjectBanner name="Ducktape Game Engine" href="https://www.youtube.com/watch?v=OPWtP6mBRm0" /></span>
           </div>
         </li>
         <li>
