@@ -77,6 +77,18 @@ body {
 
 .prose nav.section-nav { border: 1px solid #000; }
 
+@media (width < 40rem) {
+  .prose ul,
+  .prose ul > li {
+    padding-inline-start: 0;
+  }
+
+  .prose ul {
+    list-style-type: none;
+  }
+
+}
+
 .section-heading {
   margin-block: 1rem;
 }
@@ -101,6 +113,25 @@ body {
 }
 
 .link-button > span[aria-hidden="true"] { margin-left: 0.65rem; }
+
+@media (width < 40rem) {
+  .profile-links {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .profile-links > .link-button {
+    grid-column: span 2;
+    min-height: 2.75rem;
+    padding-inline: 0.25rem;
+    white-space: nowrap;
+  }
+
+  .profile-links > .link-button:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
 
 .prose .project-links {
   display: flex;

@@ -1,5 +1,6 @@
 "use client";
 
+import NextImage from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -7,6 +8,8 @@ const projectArtwork: Record<string, string | string[]> = {
   "Frappe": "frappe.png",
   "DirectShare": "directshare.png",
   "SerenityOS": "serenityos.png",
+  PlanetLog: ["planetlog-travel-map.png", "planetlog-1.avif", "planetlog-2.avif"],
+  EngDraw: ["engdraw-parallel-lines.png", "engdraw-guided.jpg", "engdraw-projection.jpg"],
   "Ducktape Game Engine": "ducktape.png",
   "Stranger Things VR": ["stranger-things-vr-1.png", "stranger-things-vr-2.png"],
   "X Embed": "x-embed.png",
@@ -176,7 +179,7 @@ export default function Home() {
         for building complex systems from scratch and understanding their
         architecture
       </p>
-      <div className="flex flex-wrap gap-x-4 gap-y-2">
+      <div className="profile-links flex flex-wrap gap-x-4 gap-y-2">
         <a className="link-button" href="https://github.com/aryanbaburajan" target="_blank" rel="noopener noreferrer">
           Github <span aria-hidden="true">↗</span>
         </a>
@@ -264,6 +267,20 @@ export default function Home() {
           </div>
         </li>
         <li>
+          <div className="flex flex-col sm:block">
+            <span className="project-links order-2 block text-sm mt-1 opacity-80 sm:order-none sm:float-right sm:text-base sm:mt-0 sm:mb-0 sm:opacity-100">
+              <a className="link-button" href="https://planetlog.app/" target="_blank" rel="noopener noreferrer">website</a>
+              <a className="link-button" href="https://www.producthunt.com/posts/planetlog" target="_blank" rel="noopener noreferrer">product hunt</a>
+            </span>
+            <span className="order-1 block">
+              <b>PlanetLog</b>: A personal scratch map that fills in as you mark the
+              places you’ve visited. Share your travel map with a link or embed
+              it on your website.
+              <ProjectBanner name="PlanetLog" href="https://planetlog.app/" />
+            </span>
+          </div>
+        </li>
+        <li>
           <b>Game Development Workshop Mentor</b>: Mentored 100+ students through
           introductory Three.js and Unity game development workshops.
         </li>
@@ -284,10 +301,15 @@ export default function Home() {
         </li>
 
         <li>
-          <b>Achievements</b>:<br />
-          <b>YC Startup School India</b><br />
-          <b>Codex Community Game Jam: Kochi</b> – 2nd Place<br />
-          <b>Google Developer Groups Physical AI Hackathon</b> – 1st Place
+          <b>Achievements</b>:
+          <span className="grid grid-cols-[1.5rem_1fr] gap-x-2 gap-y-1">
+            <NextImage className="m-0! size-6 rounded bg-neutral-100 p-0.5 object-contain" src="/achievements/yc.png" alt="" width={24} height={24} />
+            <span><b>YC Startup School India</b> – Attendee</span>
+            <NextImage className="m-0! size-6 object-contain" src="/achievements/codex.svg" alt="" width={24} height={24} />
+            <span><b>Codex Community Game Jam: Kochi</b> – 2nd Place</span>
+            <NextImage className="m-0! size-6 object-contain" src="/achievements/gdg.svg" alt="" width={24} height={24} />
+            <span><b>Google Developer Groups Physical AI Hackathon</b> – 1st Place</span>
+          </span>
         </li>
       </ul></section>
 
@@ -296,10 +318,22 @@ export default function Home() {
         <li>
           <div className="flex flex-col sm:block">
             <span className="project-links order-2 block text-sm mt-1 opacity-80 sm:order-none sm:float-right sm:text-base sm:mt-0 sm:mb-0 sm:opacity-100">
+              <a className="link-button" href="https://engdraw.vercel.app/" target="_blank" rel="noopener noreferrer">website</a>
+              <a className="link-button" href="https://github.com/aryanbaburajan/engdraw" target="_blank" rel="noopener noreferrer">github</a>
+            </span>
+            <span className="order-1 block">
+              <b>EngDraw</b>: Interactive tool for learning engineering drawing.
+              <ProjectBanner name="EngDraw" href="https://engdraw.vercel.app/" />
+            </span>
+          </div>
+        </li>
+        <li>
+          <div className="flex flex-col sm:block">
+            <span className="project-links order-2 block text-sm mt-1 opacity-80 sm:order-none sm:float-right sm:text-base sm:mt-0 sm:mb-0 sm:opacity-100">
               <a className="link-button" href="https://x-embed.vercel.app" target="_blank" rel="noopener noreferrer">website</a> <a className="link-button" href="https://github.com/aryanbaburajan/x-embed" target="_blank" rel="noopener noreferrer">github</a>
             </span>
-            <span className="order-1 block">              <b>X Embed</b>: A lightweight way to embed X and Twitter posts by
-              replacing the domain in their URLs.
+            <span className="order-1 block">
+              <b>X Embed</b>: Twitter embed service that generates screenshots instead of meta embeds.
             
               <ProjectBanner name="X Embed" href="https://x-embed.vercel.app" /></span>
           </div>
@@ -309,8 +343,8 @@ export default function Home() {
             <span className="project-links order-2 block text-sm mt-1 opacity-80 sm:order-none sm:float-right sm:text-base sm:mt-0 sm:mb-0 sm:opacity-100">
               <a className="link-button" href="https://quaviz.vercel.app" target="_blank" rel="noopener noreferrer">website</a> <a className="link-button" href="https://github.com/aryanbaburajan/quaviz" target="_blank" rel="noopener noreferrer">github</a>
             </span>
-            <span className="order-1 block">              <b>Quaviz</b>: Interactive 3D visualizer for comparing the scale
-              of objects, animals, landmarks, and vehicles.
+            <span className="order-1 block">
+              <b>Quaviz</b>: 3D visualizer for comparing the scale of objects, animals, landmarks, and vehicles.
             
               <ProjectBanner name="Quaviz" href="https://quaviz.vercel.app" /></span>
           </div>
@@ -328,6 +362,20 @@ export default function Home() {
         <li>
           <div className="flex flex-col sm:block">
             <span className="project-links order-2 block text-sm mt-1 opacity-80 sm:order-none sm:float-right sm:text-base sm:mt-0 sm:mb-0 sm:opacity-100">
+              <a className="link-button" href="https://aryanbaburajan.github.io/dotpfp" target="_blank" rel="noopener noreferrer">website</a> <a className="link-button" href="https://github.com/aryanbaburajan/dotpfp" target="_blank" rel="noopener noreferrer">github</a>
+            </span>
+            <span className="order-1 block">              <b>DotPFP</b>: Half-tone image generator
+
+              <ProjectBanner name="DotPFP" href="https://aryanbaburajan.github.io/dotpfp" /></span>
+          </div>
+        </li>
+      </ul></section>
+
+      <section className="paged-section" hidden={activeSection !== 3}><h3 id="archive" className="section-heading">Archive</h3>
+      <ul>
+        <li>
+          <div className="flex flex-col sm:block">
+            <span className="project-links order-2 block text-sm mt-1 opacity-80 sm:order-none sm:float-right sm:text-base sm:mt-0 sm:mb-0 sm:opacity-100">
               <a className="link-button" href="https://github.com/aryanbaburajan/mirage" target="_blank" rel="noopener noreferrer">github</a>
             </span>
             <span className="order-1 block">              <b>Mirage</b>: A personalized version of ProductHunt.com that
@@ -341,11 +389,11 @@ export default function Home() {
         <li>
           <div className="flex flex-col sm:block">
             <span className="project-links order-2 block text-sm mt-1 opacity-80 sm:order-none sm:float-right sm:text-base sm:mt-0 sm:mb-0 sm:opacity-100">
-              <a className="link-button" href="https://aryanbaburajan.github.io/dotpfp" target="_blank" rel="noopener noreferrer">website</a> <a className="link-button" href="https://github.com/aryanbaburajan/dotpfp" target="_blank" rel="noopener noreferrer">github</a>
+              <a className="link-button" href="https://emotify.js.org" target="_blank" rel="noopener noreferrer">website</a> <a className="link-button" href="https://github.com/aryanbaburajan/emotify" target="_blank" rel="noopener noreferrer">github</a>
             </span>
-            <span className="order-1 block">              <b>DotPFP</b>: Half-tone image generator
+            <span className="order-1 block">              <b>Emotify</b>: JavaScript library for custom website emotes
             
-              <ProjectBanner name="DotPFP" href="https://aryanbaburajan.github.io/dotpfp" /></span>
+              <ProjectBanner name="Emotify" href="https://emotify.js.org" /></span>
           </div>
         </li>
         <li>
@@ -363,14 +411,23 @@ export default function Home() {
         <li>
           <div className="flex flex-col sm:block">
             <span className="project-links order-2 block text-sm mt-1 opacity-80 sm:order-none sm:float-right sm:text-base sm:mt-0 sm:mb-0 sm:opacity-100">
-              <a className="link-button" href="https://emotify.js.org" target="_blank" rel="noopener noreferrer">website</a> <a className="link-button" href="https://github.com/aryanbaburajan/emotify" target="_blank" rel="noopener noreferrer">github</a>
+              <a className="link-button" href="https://github.com/aryanbaburajan/directshare" target="_blank" rel="noopener noreferrer">github</a>
             </span>
-            <span className="order-1 block">              <b>Emotify</b>: JavaScript library for custom website emotes
+            <span className="order-1 block">              <b>DirectShare</b>: File sharing service
             
-              <ProjectBanner name="Emotify" href="https://emotify.js.org" /></span>
+              <ProjectBanner name="DirectShare" href="https://github.com/aryanbaburajan/directshare" /></span>
           </div>
         </li>
-
+        <li>
+          <div className="flex flex-col sm:block">
+            <span className="project-links order-2 block text-sm mt-1 opacity-80 sm:order-none sm:float-right sm:text-base sm:mt-0 sm:mb-0 sm:opacity-100">
+              <a className="link-button" href="https://github.com/aryanbaburajan/regina" target="_blank" rel="noopener noreferrer">github</a>
+            </span>
+            <span className="order-1 block">              <b>Regina</b>: Brainfuck Interpreter using regex operations
+            
+              </span>
+          </div>
+        </li>
         <li>
           <div className="flex flex-col sm:block">
             <span className="project-links order-2 block text-sm mt-1 opacity-80 sm:order-none sm:float-right sm:text-base sm:mt-0 sm:mb-0 sm:opacity-100">
@@ -381,32 +438,6 @@ export default function Home() {
               </span>
           </div>
         </li>
-      </ul></section>
-
-      <section className="paged-section" hidden={activeSection !== 3}><h3 id="archive" className="section-heading">Archive</h3>
-      <ul>
-
-        <li>
-          <div className="flex flex-col sm:block">
-            <span className="project-links order-2 block text-sm mt-1 opacity-80 sm:order-none sm:float-right sm:text-base sm:mt-0 sm:mb-0 sm:opacity-100">
-              <a className="link-button" href="https://github.com/aryanbaburajan/directshare" target="_blank" rel="noopener noreferrer">github</a>
-            </span>
-            <span className="order-1 block">              <b>DirectShare</b>: File sharing service
-            
-              <ProjectBanner name="DirectShare" href="https://github.com/aryanbaburajan/directshare" /></span>
-          </div>
-        </li>
-<li>
-          <div className="flex flex-col sm:block">
-            <span className="project-links order-2 block text-sm mt-1 opacity-80 sm:order-none sm:float-right sm:text-base sm:mt-0 sm:mb-0 sm:opacity-100">
-              <a className="link-button" href="https://github.com/aryanbaburajan/regina" target="_blank" rel="noopener noreferrer">github</a>
-            </span>
-            <span className="order-1 block">              <b>Regina</b>: Brainfuck Interpreter using regex operations
-            
-              </span>
-          </div>
-        </li>
-
       </ul></section>
 
       <section className="paged-section" hidden={activeSection !== 2}><h3 id="games" className="section-heading">Games</h3>
