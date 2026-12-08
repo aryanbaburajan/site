@@ -9,7 +9,7 @@ const projectArtwork: Record<string, string | string[]> = {
   "DirectShare": "directshare.png",
   "SerenityOS": "serenityos.png",
   PlanetLog: ["planetlog-travel-map.png", "planetlog-1.avif", "planetlog-2.avif"],
-  EngDraw: ["engdraw-parallel-lines.png", "engdraw-guided.jpg", "engdraw-projection.jpg"],
+  EngDraw: "engdraw-parallel-lines.png",
   "Ducktape Game Engine": "ducktape.png",
   "Stranger Things VR": ["stranger-things-vr-1.png", "stranger-things-vr-2.png"],
   "X Embed": "x-embed.png",
